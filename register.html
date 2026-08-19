@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Register | SpeechCare</title>
+
+
+    <!-- AUTH CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/auth.css"
+    >
+
+
+    <!-- GOOGLE FONT -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- GOOGLE LOGIN -->
+
+    <script
+        src="https://accounts.google.com/gsi/client"
+        async
+        defer
+    ></script>
+
+</head>
+
+
+<body>
+
+
+    <div class="auth-page">
+
+
+        <!-- =================================================
+             LOGO
+        ================================================== -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ♡
+            </div>
+
+            <div class="brand-name">
+                SpeechCare
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             REGISTER CARD
+        ================================================== -->
+
+        <div class="auth-card register-card">
+
+
+            <!-- =================================================
+                 TABS
+            ================================================== -->
+
+            <div class="auth-tabs">
+
+                <a
+                    href="login.html"
+                    class="auth-tab"
+                >
+                    Sign in
+                </a>
+
+
+                <a
+                    href="register.html"
+                    class="auth-tab active"
+                >
+                    Register
+                </a>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 REGISTER FORM
+            ================================================== -->
+
+            <form id="registerForm">
+
+
+                <!-- FULL NAME -->
+
+                <div class="form-group">
+
+                    <label for="fullName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- ROLE -->
+
+                <div class="form-group">
+
+                    <label for="role">
+                        Role
+                    </label>
+
+                    <select
+                        id="role"
+                        name="role"
+                        required
+                    >
+
+                        <option value="">
+                            Select your role
+                        </option>
+
+
+                        <option value="patient">
+                            Patient
+                        </option>
+
+
+                        <option value="therapist">
+                            Therapist
+                        </option>
+
+
+                        <option value="supervisor">
+                            Supervisor
+                        </option>
+
+
+                        <option value="administrator">
+                            Administrator
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm your password"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- CREATE ACCOUNT -->
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Create Account
+                </button>
+
+
+
+                <!-- DIVIDER -->
+
+                <div class="divider">
+
+                    <span></span>
+
+                    <p>or</p>
+
+                    <span></span>
+
+                </div>
+
+
+
+                <!-- GOOGLE REGISTER -->
+
+                <div id="google-register-button"></div>
+
+
+            </form>
+
+
+
+            <!-- =================================================
+                 BACK HOME
+            ================================================== -->
+
+            <a
+                href="index.html"
+                class="back-home"
+            >
+                ← Back to SpeechCare
+            </a>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         AUTHENTICATION JAVASCRIPT
+    ================================================== -->
+
+    <script src="js/auth.js"></script>
+
+
+</body>
+
+</html>

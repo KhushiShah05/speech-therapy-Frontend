@@ -1,0 +1,1 @@
+console.log("SpeechCare website loaded successfully.");

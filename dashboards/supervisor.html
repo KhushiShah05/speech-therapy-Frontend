@@ -1,0 +1,595 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Supervisor Dashboard | SpeechCare</title>
+
+    <link rel="stylesheet" href="../css/supervisor.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-wave-square"></i>
+            </div>
+
+            <div>
+                <h2>SpeechCare</h2>
+                <span>Clinical Platform</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="nav-item active">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="#patients" class="nav-item">
+                <i class="fa-solid fa-user-group"></i>
+                <span>Patients</span>
+            </a>
+
+            <a href="#therapists" class="nav-item">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Therapists</span>
+            </a>
+
+            <a href="#sessions" class="nav-item">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Sessions</span>
+            </a>
+
+            <a href="#progress" class="nav-item">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Patient Progress</span>
+            </a>
+
+            <a href="#reports" class="nav-item">
+                <i class="fa-solid fa-file-medical"></i>
+                <span>Clinical Reports</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button
+                class="logout-btn"
+                onclick="logoutSupervisor()"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOP BAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="mobile-menu-btn"
+                    id="mobileMenuBtn"
+                    type="button"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+
+                    <p class="page-label">
+                        Clinical Supervision
+                    </p>
+
+                    <h1 id="welcomeMessage">
+                        Welcome
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="supervisor-profile">
+
+                <div
+                    class="profile-avatar"
+                    id="profileAvatar"
+                >
+                    --
+                </div>
+
+                <div class="profile-info">
+
+                    <strong id="supervisorName">
+                        Supervisor
+                    </strong>
+
+                    <span>
+                        Supervisor
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             OVERVIEW
+        ================================================== -->
+
+        <section
+            class="dashboard-section"
+            id="overview"
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">
+                        Dashboard
+                    </span>
+
+                    <h2>Clinical Overview</h2>
+                </div>
+
+                <p>
+                    Monitor therapy activity and patient recovery.
+                </p>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+
+                <!-- PATIENTS -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-user-group"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>
+                            Total Patients
+                        </span>
+
+                        <strong id="totalPatients">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- THERAPISTS -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>
+                            Total Therapists
+                        </span>
+
+                        <strong id="totalTherapists">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SESSIONS -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>
+                            Active Sessions
+                        </span>
+
+                        <strong id="activeSessions">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REPORTS -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-file-medical"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>
+                            Clinical Reports
+                        </span>
+
+                        <strong id="totalReports">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             PATIENTS
+        ================================================== -->
+
+        <section
+            class="dashboard-section"
+            id="patients"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        Patient Management
+                    </span>
+
+                    <h2>Registered Patients</h2>
+
+                </div>
+
+                <p>
+                    View patients and their assigned therapists.
+                </p>
+
+            </div>
+
+
+            <div
+                class="content-card"
+                id="patientsContent"
+            >
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-user-group"></i>
+
+                    <h3>
+                        Loading patients
+                    </h3>
+
+                    <p>
+                        Registered patients will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             THERAPISTS
+        ================================================== -->
+
+        <section
+            class="dashboard-section"
+            id="therapists"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        Clinical Team
+                    </span>
+
+                    <h2>Registered Therapists</h2>
+
+                </div>
+
+                <p>
+                    Monitor therapists and their assigned patients.
+                </p>
+
+            </div>
+
+
+            <div
+                class="content-card"
+                id="therapistsContent"
+            >
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                    <h3>
+                        Loading therapists
+                    </h3>
+
+                    <p>
+                        Registered therapists will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SESSIONS
+        ================================================== -->
+
+        <section
+            class="dashboard-section"
+            id="sessions"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        Therapy Activity
+                    </span>
+
+                    <h2>Sessions</h2>
+
+                </div>
+
+                <p>
+                    Overview of scheduled therapy sessions.
+                </p>
+
+            </div>
+
+
+            <div
+                class="content-card"
+                id="sessionsContent"
+            >
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                    <h3>
+                        No sessions available
+                    </h3>
+
+                    <p>
+                        Scheduled therapy sessions will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             PROGRESS
+        ================================================== -->
+
+        <section
+            class="dashboard-section"
+            id="progress"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        Recovery Monitoring
+                    </span>
+
+                    <h2>Patient Progress</h2>
+
+                </div>
+
+                <p>
+                    Monitor registered patients' recovery progress.
+                </p>
+
+            </div>
+
+
+            <div
+                class="content-card"
+                id="progressContent"
+            >
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <h3>
+                        No progress data
+                    </h3>
+
+                    <p>
+                        Patient recovery data will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             REPORTS
+        ================================================== -->
+
+        <section
+            class="dashboard-section"
+            id="reports"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        Clinical Documentation
+                    </span>
+
+                    <h2>Clinical Reports</h2>
+
+                </div>
+
+                <p>
+                    Review clinical reports from therapy sessions.
+                </p>
+
+            </div>
+
+
+            <div
+                class="content-card"
+                id="reportsContent"
+            >
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-file-medical"></i>
+
+                    <h3>
+                        No reports available
+                    </h3>
+
+                    <p>
+                        Clinical reports will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             PATIENT DETAILS
+        ================================================== -->
+
+        <section
+            class="dashboard-section patient-details-section"
+            id="patientDetails"
+            style="display: none;"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        Patient Profile
+                    </span>
+
+                    <h2 id="selectedPatientName">
+                        Patient
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="content-card"
+                id="selectedPatientContent"
+            >
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="../js/supervisor.js"></script>
+
+</body>
+
+</html>
+```

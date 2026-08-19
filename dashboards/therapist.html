@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SpeechCare | Therapist Dashboard</title>
+
+    <!-- Therapist CSS -->
+    <link rel="stylesheet" href="../css/therapist.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo-area">
+
+            <div class="logo-icon">
+
+                <i class="fa-solid fa-wave-square"></i>
+
+            </div>
+
+
+            <div>
+
+                <h2>SpeechCare</h2>
+
+                <span>Therapist Portal</span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+
+            <a
+                href="#dashboard"
+                class="nav-item active"
+            >
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+
+            <a
+                href="#patients"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-users"></i>
+
+                <span>My Patients</span>
+
+            </a>
+
+
+
+            <a
+                href="#sessions"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <span>Sessions</span>
+
+            </a>
+
+
+
+            <a
+                href="#progress"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-chart-simple"></i>
+
+                <span>Patient Progress</span>
+
+            </a>
+
+
+
+            <a
+                href="#voice-analysis"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-microphone-lines"></i>
+
+                <span>Voice Analysis</span>
+
+            </a>
+
+
+
+            <a
+                href="#reports"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-file-medical"></i>
+
+                <span>Clinical Reports</span>
+
+            </a>
+
+
+
+            <a
+                href="#exercises"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-dumbbell"></i>
+
+                <span>Exercises</span>
+
+            </a>
+
+        </nav>
+
+
+
+        <!-- BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+
+            <a
+                href="#settings"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>Settings</span>
+
+            </a>
+
+
+
+            <button
+                class="logout-btn"
+                onclick="logoutTherapist()"
+            >
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+
+        <!-- =================================================
+             TOP BAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="page-title">
+
+                <span class="page-label">
+                    THERAPIST DASHBOARD
+                </span>
+
+
+                <!-- Loaded from registered therapist -->
+
+                <h1 id="welcomeMessage">
+                    Welcome
+                </h1>
+
+
+                <p>
+                    Manage your patients, therapy sessions,
+                    progress and clinical reports.
+                </p>
+
+            </div>
+
+
+
+            <!-- PROFILE -->
+
+            <div class="profile-area">
+
+
+                <div class="notification-icon">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-dot"></span>
+
+                </div>
+
+
+
+                <div class="profile-info">
+
+
+                    <!-- Registered user's initials -->
+
+                    <div
+                        class="profile-avatar"
+                        id="profileAvatar"
+                    >
+                        -
+                    </div>
+
+
+
+                    <div>
+
+                        <!-- Registered therapist name -->
+
+                        <strong id="therapistName">
+                            Loading...
+                        </strong>
+
+
+                        <span>
+                            Therapist
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             DASHBOARD
+        ================================================== -->
+
+        <section
+            id="dashboard"
+            class="dashboard-section"
+        >
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="stats-grid">
+
+
+                <!-- TOTAL PATIENTS -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-users"></i>
+
+                    </div>
+
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            My Patients
+                        </span>
+
+
+                        <h3 id="totalPatients">
+                            0
+                        </h3>
+
+
+                        <p>
+                            Assigned patients
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TODAY'S SESSIONS -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-calendar-day"></i>
+
+                    </div>
+
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Today's Sessions
+                        </span>
+
+
+                        <h3 id="todaySessions">
+                            0
+                        </h3>
+
+
+                        <p>
+                            Scheduled today
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- COMPLETED SESSIONS -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Completed Sessions
+                        </span>
+
+
+                        <h3 id="completedSessions">
+                            0
+                        </h3>
+
+
+                        <p>
+                            Therapy sessions completed
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- REPORTS -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-file-medical"></i>
+
+                    </div>
+
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Clinical Reports
+                        </span>
+
+
+                        <h3 id="totalReports">
+                            0
+                        </h3>
+
+
+                        <p>
+                            Reports generated
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PATIENTS + SESSIONS
+            ================================================== -->
+
+            <div class="dashboard-grid">
+
+
+
+                <!-- =================================================
+                     MY PATIENTS
+                ================================================== -->
+
+                <div
+                    class="dashboard-card"
+                    id="patients"
+                >
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <span class="card-label">
+                                PATIENT MANAGEMENT
+                            </span>
+
+
+                            <h2>
+                                My Patients
+                            </h2>
+
+                        </div>
+
+
+                        <i class="fa-solid fa-users"></i>
+
+                    </div>
+
+
+
+                    <!-- Dynamic patients -->
+
+                    <div
+                        id="patientsContent"
+                        class="patients-list"
+                    >
+
+                        <div class="empty-state">
+
+                            <i class="fa-solid fa-user-group"></i>
+
+
+                            <h3>
+                                No patients assigned
+                            </h3>
+
+
+                            <p>
+                                Patients assigned to your therapist
+                                account will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     TODAY / UPCOMING SESSIONS
+                ================================================== -->
+
+                <div
+                    class="dashboard-card"
+                    id="sessions"
+                >
+
+
+                    <div class="card-header">
+
+
+                        <div>
+
+                            <span class="card-label">
+                                THERAPY SCHEDULE
+                            </span>
+
+
+                            <h2>
+                                Upcoming Sessions
+                            </h2>
+
+                        </div>
+
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                    </div>
+
+
+
+                    <!-- Dynamic sessions -->
+
+                    <div
+                        id="sessionsContent"
+                        class="sessions-list"
+                    >
+
+                        <div class="empty-state">
+
+                            <i class="fa-regular fa-calendar"></i>
+
+
+                            <h3>
+                                No upcoming sessions
+                            </h3>
+
+
+                            <p>
+                                Your scheduled patient sessions
+                                will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PATIENT PROGRESS
+            ================================================== -->
+
+            <div
+                class="dashboard-card full-width-card"
+                id="progress"
+            >
+
+
+                <div class="card-header">
+
+
+                    <div>
+
+                        <span class="card-label">
+                            CLINICAL MONITORING
+                        </span>
+
+
+                        <h2>
+                            Patient Progress
+                        </h2>
+
+                    </div>
+
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                </div>
+
+
+
+                <!-- Dynamic patient progress -->
+
+                <div
+                    id="progressContent"
+                    class="progress-list"
+                >
+
+                    <div class="empty-state">
+
+                        <i class="fa-solid fa-chart-simple"></i>
+
+
+                        <h3>
+                            No progress data
+                        </h3>
+
+
+                        <p>
+                            Patient recovery progress will
+                            appear here after therapy data
+                            is recorded.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 VOICE ANALYSIS
+            ================================================== -->
+
+            <div
+                class="dashboard-card full-width-card"
+                id="voice-analysis"
+            >
+
+
+                <div class="card-header">
+
+
+                    <div>
+
+                        <span class="card-label">
+                            AI VOICE ANALYSIS
+                        </span>
+
+
+                        <h2>
+                            Patient Voice Analysis
+                        </h2>
+
+                    </div>
+
+
+                    <i class="fa-solid fa-microphone-lines"></i>
+
+                </div>
+
+
+
+                <!-- Dynamic analysis -->
+
+                <div
+                    id="voiceAnalysisContent"
+                    class="voice-analysis-list"
+                >
+
+                    <div class="empty-state">
+
+                        <i class="fa-solid fa-wave-square"></i>
+
+
+                        <h3>
+                            No voice analysis available
+                        </h3>
+
+
+                        <p>
+                            Voice analysis results from your
+                            patients will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CLINICAL REPORTS
+            ================================================== -->
+
+            <div
+                class="dashboard-card full-width-card"
+                id="reports"
+            >
+
+
+                <div class="card-header">
+
+
+                    <div>
+
+                        <span class="card-label">
+                            CLINICAL DOCUMENTATION
+                        </span>
+
+
+                        <h2>
+                            Clinical Reports
+                        </h2>
+
+                    </div>
+
+
+                    <i class="fa-solid fa-file-medical"></i>
+
+                </div>
+
+
+
+                <!-- Dynamic reports -->
+
+                <div
+                    id="reportsContent"
+                    class="reports-list"
+                >
+
+                    <div class="empty-state">
+
+                        <i class="fa-regular fa-file-lines"></i>
+
+
+                        <h3>
+                            No reports available
+                        </h3>
+
+
+                        <p>
+                            Clinical reports created for your
+                            registered patients will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 EXERCISES
+            ================================================== -->
+
+            <div
+                class="dashboard-card full-width-card"
+                id="exercises"
+            >
+
+
+                <div class="card-header">
+
+
+                    <div>
+
+                        <span class="card-label">
+                            HOME THERAPY
+                        </span>
+
+
+                        <h2>
+                            Patient Exercises
+                        </h2>
+
+                    </div>
+
+
+                    <i class="fa-solid fa-dumbbell"></i>
+
+                </div>
+
+
+
+                <!-- Dynamic exercises -->
+
+                <div
+                    id="exercisesContent"
+                    class="exercises-list"
+                >
+
+                    <div class="empty-state">
+
+                        <i class="fa-solid fa-person-running"></i>
+
+
+                        <h3>
+                            No exercises assigned
+                        </h3>
+
+
+                        <p>
+                            Exercises assigned to your registered
+                            patients will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SELECTED PATIENT
+            ================================================== -->
+
+            <div
+                class="dashboard-card full-width-card"
+                id="patientDetails"
+                style="display: none;"
+            >
+
+
+                <div class="card-header">
+
+
+                    <div>
+
+                        <span class="card-label">
+                            PATIENT PROFILE
+                        </span>
+
+
+                        <h2 id="selectedPatientName">
+                            Patient
+                        </h2>
+
+                    </div>
+
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+
+
+                <div
+                    id="selectedPatientContent"
+                    class="patient-details"
+                >
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         THERAPIST JAVASCRIPT
+    ====================================================== -->
+
+    <script src="../js/therapist.js"></script>
+
+</body>
+
+</html>

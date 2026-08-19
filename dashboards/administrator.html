@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/admin.css">
+    <title>SpeechCare | Administrator Dashboard</title>
+
+    <!-- YOUR EXISTING MAIN CSS -->
+    <link rel="stylesheet" href="/css/first_page.css">
+    <script src="/js/auth.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🩺
+            </div>
+
+            <div>
+                <h2>SpeechCare</h2>
+                <span>Clinical supervision</span>
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav">
+
+            <a href="administrator.html"
+               class="active">
+
+                <span class="ico">▦</span>
+                Dashboard
+
+            </a>
+
+            <a href="#" onclick="showSection('patients')">
+
+                <span class="ico">♙</span>
+                Patients
+
+            </a>
+
+            <a href="#" onclick="showSection('therapists')">
+
+                <span class="ico">♧</span>
+                Therapists
+
+            </a>
+
+            <a href="#" onclick="showSection('supervisors')">
+
+                <span class="ico">▣</span>
+                Supervisors
+
+            </a>
+
+            <a href="#" onclick="showSection('plans')">
+
+                <span class="ico">▤</span>
+                Therapy Plans
+
+            </a>
+
+            <a href="#" onclick="showSection('sessions')">
+
+                <span class="ico">◫</span>
+                Sessions
+
+            </a>
+
+            <a href="#" onclick="showSection('progress')">
+
+                <span class="ico">⌁</span>
+                Progress
+
+            </a>
+
+            <a href="#" onclick="showSection('appointments')">
+
+                <span class="ico">◷</span>
+                Appointments
+
+            </a>
+
+            <a href="#" onclick="showSection('reports')">
+
+                <span class="ico">▧</span>
+                Reports
+
+            </a>
+
+        </nav>
+
+
+        <!-- USER -->
+
+        <div class="user-box">
+
+            <div
+                class="avatar"
+                id="adminAvatar">
+                AD
+            </div>
+
+            <div>
+
+                <strong id="adminName">
+                    Administrator
+                </strong>
+
+                <small id="adminRole">
+                    Administrator
+                </small>
+
+            </div>
+
+            <button
+                class="logout"
+                id="logoutBtn">
+
+                ↪
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <span class="page-title">
+                Dashboard
+            </span>
+
+            <span
+                class="role-badge"
+                id="roleBadge">
+
+                Administrator
+
+            </span>
+
+        </header>
+
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
+
+        <section class="content">
+
+
+            <!-- WELCOME -->
+
+            <div class="welcome">
+
+                <div>
+
+                    <h1>
+                        Welcome back,
+                        <span id="welcomeName">
+                            Administrator
+                        </span>
+                    </h1>
+
+                    <p>
+                        Clinic-wide overview of allocation,
+                        plans, sessions and outcomes.
+                    </p>
+
+                </div>
+
+                <div class="date-pill"
+                     id="currentDate">
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <div class="grid stats">
+
+
+                <!-- PATIENTS -->
+
+                <div class="stat">
+
+                    <div class="stat-top">
+
+                        Patients
+
+                        <span class="stat-icon">
+                            ♙
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="patientsCount">
+
+                        0
+
+                    </div>
+
+                    <div class="stat-note">
+
+                        Registered patients
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- THERAPISTS -->
+
+                <div class="stat">
+
+                    <div class="stat-top">
+
+                        Therapists
+
+                        <span class="stat-icon">
+                            ♧
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="therapistsCount">
+
+                        0
+
+                    </div>
+
+                    <div class="stat-note">
+
+                        Active therapists
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SUPERVISORS -->
+
+                <div class="stat">
+
+                    <div class="stat-top">
+
+                        Supervisors
+
+                        <span class="stat-icon">
+                            ▣
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="supervisorsCount">
+
+                        0
+
+                    </div>
+
+                    <div class="stat-note">
+
+                        Clinical supervisors
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PLANS -->
+
+                <div class="stat">
+
+                    <div class="stat-top">
+
+                        Plans Awaiting Review
+
+                        <span class="stat-icon">
+                            ⌁
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="pendingPlansCount">
+
+                        0
+
+                    </div>
+
+                    <div
+                        class="stat-note"
+                        style="color:var(--orange)">
+
+                        Require attention
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CHARTS
+            ================================================== -->
+
+            <div class="grid two">
+
+
+                <!-- PROGRESS -->
+
+                <div class="card">
+
+                    <div class="card-head">
+
+                        <h3>
+                            Progress Trend
+                        </h3>
+
+                        <span
+                            class="status info">
+                            Session-wise
+                        </span>
+
+                    </div>
+
+
+                    <div class="chart">
+
+                        <div class="axis">
+
+                            <span>100</span>
+                            <span>75</span>
+                            <span>50</span>
+                            <span>25</span>
+                            <span>0</span>
+
+                        </div>
+
+
+                        <div class="grid-lines"></div>
+
+
+                        <svg
+                            id="progressChart"
+                            class="line-svg"
+                            viewBox="0 0 600 200"
+                            preserveAspectRatio="none">
+
+                        </svg>
+
+
+                        <div
+                            class="xlabels"
+                            id="progressLabels">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SESSIONS STATUS -->
+
+                <div class="card">
+
+                    <div class="card-head">
+
+                        <h3>
+                            Sessions by Status
+                        </h3>
+
+                    </div>
+
+
+                    <div
+                        class="bar-chart"
+                        id="sessionStatusChart">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 UPCOMING + PLANS
+            ================================================== -->
+
+            <div class="grid two section-gap">
+
+
+                <!-- UPCOMING -->
+
+                <div class="card">
+
+                    <div class="card-head">
+
+                        <h3>
+                            Upcoming Sessions
+                        </h3>
+
+                        <button
+                            class="link-btn"
+                            onclick="showSection('sessions')">
+
+                            View all
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="list"
+                        id="upcomingSessions">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PLANS -->
+
+                <div class="card">
+
+                    <div class="card-head">
+
+                        <h3>
+                            Recent Therapy Plans
+                        </h3>
+
+                        <button
+                            class="link-btn"
+                            onclick="showSection('plans')">
+
+                            View all
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="list"
+                        id="recentPlans">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PATIENT TABLE
+            ================================================== -->
+
+            <div
+                class="card section-gap"
+                id="patientsSection">
+
+                <div class="card-head">
+
+                    <h3>
+                        Patients
+                    </h3>
+
+                    <button
+                        class="btn"
+                        onclick="openAddPatientModal()">
+
+                        + Add Patient
+
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table class="table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                Patient
+                            </th>
+
+                            <th>
+                                Therapist
+                            </th>
+
+                            <th>
+                                Supervisor
+                            </th>
+
+                            <th>
+                                Therapy Plan
+                            </th>
+
+                            <th>
+                                Progress
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="patientsTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 THERAPISTS
+            ================================================== -->
+
+            <div
+                class="card section-gap"
+                id="therapistsSection">
+
+                <div class="card-head">
+
+                    <h3>
+                        Therapists
+                    </h3>
+
+                    <span class="status info"
+                          id="therapistTotal">
+
+                        0 therapists
+
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table class="table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                Therapist
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Patients
+                            </th>
+
+                            <th>
+                                Sessions
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="therapistsTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUPERVISORS
+            ================================================== -->
+
+            <div
+                class="card section-gap"
+                id="supervisorsSection">
+
+                <div class="card-head">
+
+                    <h3>
+                        Supervisors
+                    </h3>
+
+                    <span
+                        class="status info"
+                        id="supervisorTotal">
+
+                        0 supervisors
+
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table class="table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                Supervisor
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Assigned Patients
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="supervisorsTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SESSIONS
+            ================================================== -->
+
+            <div
+                class="card section-gap"
+                id="sessionsSection">
+
+                <div class="card-head">
+
+                    <h3>
+                        Sessions
+                    </h3>
+
+                    <span
+                        class="status info">
+
+                        Live localStorage data
+
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrap">
+
+                    <table class="table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                Patient
+                            </th>
+
+                            <th>
+                                Therapist
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Score
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="sessionsTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PROGRESS
+            ================================================== -->
+
+            <div
+                class="card section-gap"
+                id="progressSection">
+
+                <div class="card-head">
+
+                    <h3>
+                        Patient Progress
+                    </h3>
+
+                </div>
+
+
+                <div
+                    class="table-wrap">
+
+                    <table class="table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                Patient
+                            </th>
+
+                            <th>
+                                Progress
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="progressTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PLANS
+            ================================================== -->
+
+            <div
+                class="card section-gap"
+                id="plansSection">
+
+                <div class="card-head">
+
+                    <h3>
+                        Therapy Plans
+                    </h3>
+
+                </div>
+
+
+                <div
+                    class="table-wrap">
+
+                    <table class="table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                Patient
+                            </th>
+
+                            <th>
+                                Plan
+                            </th>
+
+                            <th>
+                                Duration
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="plansTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 APPOINTMENTS
+            ================================================== -->
+
+            <div
+                class="card section-gap"
+                id="appointmentsSection">
+
+                <div class="card-head">
+
+                    <h3>
+                        Appointments
+                    </h3>
+
+                </div>
+
+
+                <div
+                    class="list"
+                    id="appointmentsList">
+
+                </div>
+
+            </div>
+
+
+
+            <!-- REPORTS -->
+
+            <div
+                class="card section-gap"
+                id="reportsSection">
+
+                <div class="card-head">
+
+                    <h3>
+                        Reports
+                    </h3>
+
+                </div>
+
+                <div class="empty">
+
+                    Reports generated from clinical
+                    session and progress data will
+                    appear here.
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     PATIENT MODAL
+====================================================== -->
+
+<div
+    class="modal"
+    id="patientModal">
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+
+            <h3>
+                Add Patient
+            </h3>
+
+            <button
+                class="close"
+                onclick="closePatientModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <form
+            id="patientForm"
+            class="form-grid">
+
+            <div class="field">
+
+                <label>
+                    Patient Name
+                </label>
+
+                <input
+                    type="text"
+                    id="patientName"
+                    required>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="patientEmail"
+                    required>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Therapist
+                </label>
+
+                <select
+                    id="patientTherapist"
+                    required>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Supervisor
+                </label>
+
+                <select
+                    id="patientSupervisor"
+                    required>
+
+                </select>
+
+            </div>
+
+
+            <div class="field full">
+
+                <label>
+                    Therapy Plan
+                </label>
+
+                <input
+                    type="text"
+                    id="patientPlan"
+                    placeholder="Example: Articulation Therapy"
+                    required>
+
+            </div>
+
+
+            <div class="field full">
+
+                <label>
+                    Therapy Goal
+                </label>
+
+                <textarea
+                    id="patientGoal"
+                    placeholder="Enter patient's therapy goal"
+                    required></textarea>
+
+            </div>
+
+
+            <div class="actions full">
+
+                <button
+                    type="submit"
+                    class="btn">
+
+                    Add Patient
+
+                </button>
+
+                <button
+                    type="button"
+                    class="btn secondary"
+                    onclick="closePatientModal()">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+
+<!-- =====================================================
+     ADMIN JAVASCRIPT
+====================================================== -->
+
+<script src="../js/admin.js"></script>
+
+</body>
+</html>

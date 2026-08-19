@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpeechCare | Patient Dashboard</title>
+
+    <!-- Patient Dashboard CSS -->
+    <link rel="stylesheet" href="/css/patient.css">
+    <script src="/js/patient.js"></script>
+    <!-- Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo-area">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-wave-square"></i>
+            </div>
+
+            <div>
+                <h2>SpeechCare</h2>
+                <span>Patient Portal</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="nav-item active">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#voice-analysis" class="nav-item">
+                <i class="fa-solid fa-microphone"></i>
+                <span>Voice Analysis</span>
+            </a>
+
+            <a href="#sessions" class="nav-item">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Sessions</span>
+            </a>
+
+            <a href="#progress" class="nav-item">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="#exercises" class="nav-item">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>Exercises</span>
+            </a>
+
+            <a href="#reports" class="nav-item">
+                <i class="fa-solid fa-file-medical"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="#agent" class="nav-item">
+                <i class="fa-solid fa-robot"></i>
+                <span>Talk with Agent</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <button
+                class="logout-btn"
+                onclick="logoutPatient()"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOP BAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div class="page-title">
+
+                <span class="page-label">
+                    PATIENT DASHBOARD
+                </span>
+
+                <h1 id="welcomeMessage">
+                    Welcome
+                </h1>
+
+                <p>
+                    Track your speech therapy journey and stay connected with your care team.
+                </p>
+
+            </div>
+
+
+            <div class="profile-area">
+
+                <div class="notification-icon">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-dot"></span>
+
+                </div>
+
+
+                <div class="profile-info">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        P
+                    </div>
+
+                    <div>
+
+                        <strong id="patientName">
+                            Patient
+                        </strong>
+
+                        <span>
+                            Patient
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             DASHBOARD
+        ================================================== -->
+
+        <section id="dashboard" class="dashboard-section">
+
+
+            <!-- =================================================
+                 OVERVIEW CARDS
+            ================================================== -->
+
+            <div class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            My Therapist
+                        </span>
+
+                        <h3 id="therapistName">
+                            Not Assigned
+                        </h3>
+
+                        <p>
+                            Your assigned therapist
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Sessions
+                        </span>
+
+                        <h3 id="sessionsCompleted">
+                            0
+                        </h3>
+
+                        <p>
+                            Sessions completed
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Overall Progress
+                        </span>
+
+                        <h3 id="overallProgress">
+                            0%
+                        </h3>
+
+                        <p>
+                            Current recovery progress
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Exercises
+                        </span>
+
+                        <h3 id="exercisesCompleted">
+                            0
+                        </h3>
+
+                        <p>
+                            Exercises completed
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 NEXT SESSION + VOICE ANALYSIS
+            ================================================== -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- NEXT SESSION -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="card-label">
+                                NEXT SESSION
+                            </span>
+
+                            <h2>
+                                Upcoming Appointment
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                    </div>
+
+
+                    <div
+                        id="nextSessionContent"
+                        class="empty-state"
+                    >
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <h3>
+                            No upcoming session
+                        </h3>
+
+                        <p>
+                            Your upcoming therapy appointment will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- VOICE ANALYSIS -->
+
+                <div
+                    class="dashboard-card voice-analysis-card"
+                    id="voice-analysis"
+                >
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="card-label">
+                                AI VOICE ANALYSIS
+                            </span>
+
+                            <h2>
+                                Latest Analysis
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-microphone-lines"></i>
+
+                    </div>
+
+
+                    <div
+                        id="voiceAnalysisContent"
+                        class="empty-state"
+                    >
+
+                        <i class="fa-solid fa-wave-square"></i>
+
+                        <h3>
+                            No voice analysis available
+                        </h3>
+
+                        <p>
+                            Your voice analysis report will appear here after your speech is analyzed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PROGRESS + REPORT
+            ================================================== -->
+
+            <div
+                class="dashboard-grid"
+                id="progress"
+            >
+
+
+                <!-- PROGRESS -->
+
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="card-label">
+                                RECOVERY
+                            </span>
+
+                            <h2>
+                                My Progress
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                    </div>
+
+
+                    <div class="progress-container">
+
+                        <div class="progress-value">
+
+                            <strong id="progressPercentage">
+                                0%
+                            </strong>
+
+                            <span>
+                                Overall Progress
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress-bar">
+
+                            <div
+                                id="progressBar"
+                                class="progress-fill"
+                                style="width: 0%;"
+                            ></div>
+
+                        </div>
+
+
+                        <p class="progress-message">
+                            Your progress will update as your therapy sessions are completed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- REPORT -->
+
+                <div
+                    class="dashboard-card"
+                    id="reports"
+                >
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="card-label">
+                                CLINICAL REPORT
+                            </span>
+
+                            <h2>
+                                My Reports
+                            </h2>
+
+                        </div>
+
+                        <i class="fa-solid fa-file-medical"></i>
+
+                    </div>
+
+
+                    <div
+                        id="reportsContent"
+                        class="empty-state"
+                    >
+
+                        <i class="fa-regular fa-file-lines"></i>
+
+                        <h3>
+                            No reports available
+                        </h3>
+
+                        <p>
+                            Your clinical and voice analysis reports will appear here.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        id="downloadReportBtn"
+                        class="download-report-btn"
+                        style="display: none;"
+                    >
+
+                        <i class="fa-solid fa-download"></i>
+
+                        Download Report
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 UPCOMING SESSIONS
+            ================================================== -->
+
+            <div
+                class="dashboard-card full-width-card"
+                id="sessions"
+            >
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            THERAPY
+                        </span>
+
+                        <h2>
+                            Upcoming Sessions
+                        </h2>
+
+                    </div>
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                </div>
+
+
+                <div
+                    id="sessionsContent"
+                    class="empty-state"
+                >
+
+                    <i class="fa-regular fa-calendar-xmark"></i>
+
+                    <h3>
+                        No upcoming sessions
+                    </h3>
+
+                    <p>
+                        Your scheduled therapy sessions will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 EXERCISES
+            ================================================== -->
+
+            <div
+                class="dashboard-card full-width-card"
+                id="exercises"
+            >
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            HOME THERAPY
+                        </span>
+
+                        <h2>
+                            Recommended Exercises
+                        </h2>
+
+                    </div>
+
+                    <i class="fa-solid fa-dumbbell"></i>
+
+                </div>
+
+
+                <div
+                    id="exercisesContent"
+                    class="empty-state"
+                >
+
+                    <i class="fa-solid fa-person-running"></i>
+
+                    <h3>
+                        No exercises assigned
+                    </h3>
+
+                    <p>
+                        Exercises recommended by your therapist will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TALK WITH AGENT
+            ================================================== -->
+
+          <!-- =================================================
+     VOICE ASSISTANT
+================================================== -->
+
+<div
+    class="dashboard-card voice-assistant-card full-width-card"
+    id="agent"
+>
+
+    <div class="card-header">
+
+        <div>
+
+            <span class="card-label">
+                SPEECHCARE AI
+            </span>
+
+            <h2>
+                Voice Assistant
+            </h2>
+
+        </div>
+
+        <i class="fa-solid fa-microphone-lines"></i>
+
+    </div>
+
+
+    <!-- VOICE ASSISTANT -->
+
+    <div class="voice-assistant">
+
+        <div class="voice-status" id="voiceStatus">
+            Ready to listen
+        </div>
+
+
+        <!-- Animated Voice Orb -->
+
+        <div
+            class="voice-orb"
+            id="voiceOrb"
+        >
+
+            <div class="orb-ring ring-one"></div>
+            <div class="orb-ring ring-two"></div>
+
+            <div class="orb-core">
+
+                <i
+                    class="fa-solid fa-microphone"
+                    id="micIcon"
+                ></i>
+
+            </div>
+
+        </div>
+
+
+        <h3 id="assistantTitle">
+            SpeechCare Assistant
+        </h3>
+
+        <p id="assistantText">
+            Click the microphone and start speaking.
+            I’m here to help you with your therapy.
+        </p>
+
+
+        <!-- Live Transcript -->
+
+        <div
+            class="live-transcript"
+            id="liveTranscript"
+        >
+            Your speech will appear here...
+        </div>
+
+
+        <!-- Controls -->
+
+        <div class="voice-controls">
+
+            <button
+                id="startVoiceBtn"
+                class="voice-start-btn"
+                type="button"
+            >
+
+                <i class="fa-solid fa-microphone"></i>
+
+                Start Voice Assistant
+
+            </button>
+
+
+            <button
+                id="stopVoiceBtn"
+                class="voice-stop-btn"
+                type="button"
+                disabled
+            >
+
+                <i class="fa-solid fa-stop"></i>
+
+                Stop
+
+            </button>
+
+        </div>
+
+
+        <div class="voice-hint">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            Speak naturally. Your assistant will listen and respond.
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
